@@ -16,11 +16,15 @@
       "target": [
         {
           "target": "portable",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         },
         {
           "target": "nsis",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         }
       ],
       "icon": "icon.ico"
@@ -37,8 +41,10 @@
   },
   "devDependencies": {
     "@types/node": "^20.14.0",
+    "dotenv": "^8.2.0",
     "electron": "^33.0.0",
     "electron-builder": "^25.0.0",
+    "node-fetch": "^3.3.2",
     "typescript": "^5.5.0"
   }
 }

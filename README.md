@@ -1,7 +1,12 @@
 # Claude Dual — Run Personal + Work Accounts Simultaneously
 
-A lightweight Electron app that opens two fully isolated Claude windows side by side on Windows.
-Each window has its own cookies, login session, and storage — they never interfere with each other.
+A lightweight Electron **launcher** for Windows that runs **two isolated instances of the official
+Claude desktop app** side by side. Each instance uses its own data directory, so cookies, logins,
+and storage never mix — and because it launches the real desktop app, **both accounts keep full
+desktop features, including Cowork**.
+
+> Claude Dual does **not** load the claude.ai website. The website can't use Cowork — only the
+> installed desktop app can — so Claude Dual launches the desktop app twice with separate profiles.
 
 The main process is written in **TypeScript** (`main.ts`) and compiled to `main.js` by `tsc`
 automatically before the app runs.
@@ -13,13 +18,15 @@ automatically before the app runs.
 ### Prerequisites
 - [Node.js](https://nodejs.org) (v18 or higher)
 - Windows 10/11 x64
+- The **official Claude desktop app** installed ([claude.ai/download](https://claude.ai/download)) —
+  Claude Dual launches it.
 
 ### Run directly
 ```bash
 yarn install
 yarn start
 ```
-`yarn start` compiles `main.ts` → `main.js` (via `tsc`) and then launches Electron.
+`yarn start` compiles `main.ts` → `main.js` (via `tsc`) and then launches the Claude Dual launcher.
 
 ### Build a portable .exe (no install needed)
 ```bash
@@ -33,17 +40,25 @@ This compiles the TypeScript, then runs `electron-builder`. The output `.exe` la
 
 ## How It Works
 
-- **Personal window** — purple top bar, uses isolated session `claude-personal`
-- **Work window** — blue top bar, uses isolated session `claude-work`
-- Sessions are stored separately in your `AppData/Roaming/claude-dual` folder
-- Logging out of one account **never** affects the other
+- **Personal** and **Work** each launch the installed Claude desktop app with a separate
+  `--user-data-dir` profile:
+  - `%APPDATA%\claude-dual\profiles\personal`
+  - `%APPDATA%\claude-dual\profiles\work`
+- Because Electron's single-instance lock lives inside each profile directory, both accounts can
+  run at the same time without conflict.
+- The **first time** you open a profile, log in with that account. It persists from then on.
+- Logging out of one account **never** affects the other.
+
+### Finding the desktop app
+Claude Dual auto-detects `claude.exe` under `%LOCALAPPDATA%\AnthropicClaude\` (the standard
+direct-installer location). If it can't find it, you'll get a dialog — install the desktop app, or
+adjust `findClaudeExe()` in `main.ts` to point at your install path.
 
 ## Features
-- ⚡ Launch both accounts side by side with one click
-- 🎨 Color-coded top bar so you always know which window is which
-- 🔒 Fully isolated sessions (cookies, storage, login — all separate)
-- 🪟 Auto-positions windows side by side on your screen
-- No binary dependencies — just wraps claude.ai in isolated windows
+- ⚡ Launch both accounts with one click, each fully isolated
+- 🧩 Real desktop app under the hood — **Cowork and native features work**
+- 🔒 Separate profiles (cookies, storage, login — all isolated)
+- 🪶 Tiny launcher; no bundled browser, no website wrapper
 
 ---
 
@@ -69,3 +84,11 @@ claude-dual/
 | `yarn build:ts`        | Compile `main.ts` → `main.js` only                    |
 | `yarn build`           | Compile, then build installer + portable `.exe`       |
 | `yarn build-portable`  | Compile, then build the portable `.exe` only          |
+
+---
+
+## Limitations
+- Windows only (auto-detects the Windows install path; MSIX/Microsoft Store installs aren't
+  detected — use the direct `.exe` installer, or edit `findClaudeExe()`).
+- The launcher can't tile or theme the desktop windows (they're separate apps); tell accounts apart
+  by the account shown inside each window.
