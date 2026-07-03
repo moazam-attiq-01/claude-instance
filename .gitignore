@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# electron-builder output
+dist/
+release/
+
+# Compiled TypeScript (generated from .ts sources)
+/main.js
+/main.js.map
+*.tsbuildinfo
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/

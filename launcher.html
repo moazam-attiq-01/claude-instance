@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude Dual</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0F0F0F;
+      color: #F0F0F0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      user-select: none;
+      -webkit-app-region: drag;
+    }
+
+    .header {
+      text-align: center;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #fff;
+    }
+
+    .logo span {
+      color: #A855F7;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #666;
+      margin-top: 4px;
+      letter-spacing: 0.02em;
+    }
+
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 300px;
+      -webkit-app-region: no-drag;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      border-radius: 10px;
+      border: 1px solid #222;
+      background: #171717;
+      color: #F0F0F0;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+      width: 100%;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: #333;
+      background: #1E1E1E;
+    }
+
+    .btn:active {
+      transform: translateY(0px);
+    }
+
+    .btn .icon {
+      font-size: 20px;
+      width: 28px;
+      text-align: center;
+    }
+
+    .btn .text .label {
+      display: block;
+      font-weight: 600;
+    }
+
+    .btn .text .desc {
+      display: block;
+      font-size: 11px;
+      color: #666;
+      margin-top: 1px;
+    }
+
+    .btn-personal { border-left: 3px solid #7C3AED; }
+    .btn-work     { border-left: 3px solid #0EA5E9; }
+    .btn-both     { border-left: 3px solid #22C55E; background: #111; }
+
+    .btn-personal:hover { border-left-color: #9333EA; }
+    .btn-work:hover     { border-left-color: #38BDF8; }
+    .btn-both:hover     { border-left-color: #4ADE80; }
+
+    .divider {
+      width: 300px;
+      height: 1px;
+      background: #1E1E1E;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: #444;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">Claude <span>Dual</span></div>
+    <div class="subtitle">Two accounts. Zero conflicts.</div>
+  </div>
+
+  <div class="buttons">
+    <button class="btn btn-personal" onclick="launch('personal')">
+      <span class="icon">👤</span>
+      <span class="text">
+        <span class="label">Personal</span>
+        <span class="desc">Open your personal Claude account</span>
+      </span>
+    </button>
+
+    <button class="btn btn-work" onclick="launch('work')">
+      <span class="icon">💼</span>
+      <span class="text">
+        <span class="label">Work</span>
+        <span class="desc">Open your work Claude account</span>
+      </span>
+    </button>
+
+    <div class="divider"></div>
+
+    <button class="btn btn-both" onclick="launchBoth()">
+      <span class="icon">⚡</span>
+      <span class="text">
+        <span class="label">Launch Both Accounts</span>
+        <span class="desc">Opens Personal + Work desktop apps at once</span>
+      </span>
+    </button>
+  </div>
+
+  <div class="hint">Launches the Claude desktop app — isolated profiles, full Cowork</div>
+
+  <script>
+    const { ipcRenderer } = require('electron');
+    function launch(id) { ipcRenderer.send('launch-instance', id); }
+    function launchBoth() { ipcRenderer.send('launch-both'); }
+  </script>
+</body>
+</html>

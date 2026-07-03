@@ -1,0 +1,44 @@
+{
+  "name": "claude-dual",
+  "version": "1.0.0",
+  "description": "Run Personal and Work Claude accounts simultaneously",
+  "main": "main.js",
+  "scripts": {
+    "build:ts": "tsc",
+    "start": "npm run build:ts && electron .",
+    "build": "npm run build:ts && electron-builder --win --x64",
+    "build-portable": "npm run build:ts && electron-builder --win portable --x64"
+  },
+  "build": {
+    "appId": "com.claudedual.app",
+    "productName": "Claude Dual",
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        },
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "portable": {
+      "artifactName": "ClaudeDual-portable.exe"
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0",
+    "typescript": "^5.5.0"
+  }
+}
